@@ -6,7 +6,8 @@
 ---------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-
+use ieee.std_logic_arith.all;
+use ieee.std_logic_unsigned.all;
 entity PULSE_EXTENDER is
     generic(
     EXTEND_CYCLE    :integer := 9
@@ -44,5 +45,7 @@ process(i_CLK,i_RST_p)begin
         end if;
     end if;
 end process;
+
+o_EXTEND_PULSE_p <= pulse_ext;
 
 end architecture;
