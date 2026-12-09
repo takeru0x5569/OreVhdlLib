@@ -12,7 +12,8 @@ use ieee.std_logic_1164.all;
 entity BURST_FIX_TRG_GEN is
     generic(
     TICK_CYCLE      :integer :=10;  --Trigger period by clock cycle(クロックサイクル数)
-    BURST_COUNT     :integer :=5    --トリガが出てくる回数
+    BURST_COUNT     :integer :=5;   --トリガが出てくる回数
+    MASK_FIRST_TRG  :boolean :=false --最初のトリガをマスクするかどうか
     );
     port(
     i_CLK           :in  std_logic;
@@ -89,7 +90,11 @@ process(i_CLK,i_RST_p)begin
             tick_trigger <= tick_count_end;
             finish_trigger <= seq_finish;
         else
-            tick_trigger <= i_START_p;
+            if(MASK_FIRST_TRG = true)then
+                tick_trigger <= '0';
+            else
+                tick_trigger <= i_START_p;
+            end if;
             finish_trigger <= '0';
         end if;
     end if;
